@@ -137,6 +137,7 @@
           <generateReports>true</generateReports>
           <inputEncoding>UTF-8</inputEncoding>
           <outputEncoding>UTF-8</outputEncoding>
+          <outputTimestamp>${git.commit.time}</outputTimestamp>
         </configuration>
         <executions>
           <execution>
@@ -148,6 +149,31 @@
         </executions>
       </plugin>
 
+      <!-- Retrieve last Git commit timestamp for site generation -->
+      <plugin>
+        <groupId>io.github.git-commit-id</groupId>
+        <artifactId>git-commit-id-maven-plugin</artifactId>
+        <version>10.0.2</version>
+        <configuration>
+          <skipPoms>false</skipPoms>
+          <generateGitPropertiesFile>false</generateGitPropertiesFile>
+          <dateFormat>yyyy-MM-dd'T'HH:mm:ssXXX</dateFormat>
+          <dateFormatTimeZone>UTC</dateFormatTimeZone>
+          <includeOnlyProperties>
+            <includeOnlyProperty>^git\.commit\.time$</includeOnlyProperty>
+          </includeOnlyProperties>
+        </configuration>
+        <executions>
+          <execution>
+            <id>git-commit-time</id>
+            <goals>
+              <goal>revision</goal>
+            </goals>
+            <phase>validate</phase>
+          </execution>
+        </executions>
+      </plugin>
+      
     </plugins>
 
     <pluginManagement>
